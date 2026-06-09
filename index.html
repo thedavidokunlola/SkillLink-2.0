@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillLink - Nigeria's trusted artisan discovery platform. Connect with verified local plumbers, electricians, tailors, carpenters, painters, and welders near you.">
+  <title>SkillLink - Find Skilled Artisans in Nigeria</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-left">
+        <a class="navbar-brand" onclick="App.navigate('home')">
+          <span class="brand-icon">S</span>
+          SkillLink
+        </a>
+        <button class="mobile-toggle" onclick="this.parentElement.parentElement.querySelector('.navbar-links').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+      </div>
+      <div class="navbar-right">
+        <button class="theme-toggle" id="themeToggle" onclick="App.toggleTheme()" aria-label="Toggle dark mode">
+          <span class="theme-icon-light">☀️</span>
+          <span class="theme-icon-dark">🌙</span>
+        </button>
+        <ul class="navbar-links">
+          <li><a data-nav="home" class="active">Home</a></li>
+          <li><a data-nav="browse">Browse</a></li>
+          <li><a data-nav="dashboard">My Bookings <span class="booking-badge" style="display:none">0</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>SkillLink</h4>
+        <p>Nigeria's trusted platform connecting customers with verified local artisans. Find skilled professionals for your home and business needs.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="App.navigate('home')">Home</a></li>
+          <li><a onclick="App.navigate('browse')">Browse Artisans</a></li>
+          <li><a onclick="App.navigate('dashboard')">My Bookings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a onclick="App.filterByCategory('plumber')">Plumbers</a></li>
+          <li><a onclick="App.filterByCategory('electrician')">Electricians</a></li>
+          <li><a onclick="App.filterByCategory('tailor')">Tailors</a></li>
+          <li><a onclick="App.filterByCategory('carpenter')">Carpenters</a></li>
+          <li><a onclick="App.filterByCategory('painter')">Painters</a></li>
+          <li><a onclick="App.filterByCategory('welder')">Welders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a>📞 +234 800 SKILLINK</a></li>
+          <li><a>✉️ hello@skilllink.ng</a></li>
+          <li><a>📍 Lagos, Nigeria</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 SkillLink. All rights reserved. Proudly Nigerian.
+    </div>
+  </footer>
+
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <button class="modal-close" data-close-modal>✕</button>
+      <h2>Book an Artisan</h2>
+      <div id="bookingModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal">
+    <div class="modal-content" style="text-align:center">
+      <button class="modal-close" data-close-modal>✕</button>
+      <div id="successModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="artisanModal">
+    <div class="modal-content">
+      <button class="modal-close" data-close-modal>✕</button>
+      <div id="artisanModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
